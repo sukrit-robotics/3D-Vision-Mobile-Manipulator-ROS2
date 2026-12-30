@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/4be2b1d1-884d-4a1e-94fe-b19790e07d27
+
 # 3D Vision-Based Autonomous Mobile Manipulator (ROS 2 Jazzy)
 
 An end-to-end **3D RGB-D Perception + Autonomous Mobile Robot (AMR) + 6-DOF Industrial Manipulator** simulation built natively on **ROS 2 Jazzy (Ubuntu 24.04)**.

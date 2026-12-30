@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<robot name="vision_mobile_manipulator">
+  <material name="dark_grey"><color rgba="0.2 0.2 0.22 1.0"/></material>
+  <material name="fanuc_yellow"><color rgba="0.98 0.78 0.05 1.0"/></material>
+  <material name="blue_accent"><color rgba="0.1 0.45 0.85 1.0"/></material>
+  <material name="sensor_black"><color rgba="0.05 0.05 0.05 1.0"/></material>
+
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="amr_chassis"/>
+    <origin xyz="0 0 0.08" rpy="0 0 0"/>
+  </joint>
+
+  <link name="amr_chassis">
+    <visual>
+      <geometry><box size="0.55 0.40 0.12"/></geometry>
+      <material name="blue_accent"/>
+    </visual>
+  </link>
+
+  <!-- 4 AMR Wheels -->
+  <link name="wheel_fl"><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.08" length="0.04"/></geometry><material name="dark_grey"/></visual></link>
+  <joint name="j_wfl" type="fixed"><parent link="amr_chassis"/><child link="wheel_fl"/><origin xyz="0.18 0.22 -0.02"/></joint>
+
+  <link name="wheel_fr"><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.08" length="0.04"/></geometry><material name="dark_grey"/></visual></link>
+  <joint name="j_wfr" type="fixed"><parent link="amr_chassis"/><child link="wheel_fr"/><origin xyz="0.18 -0.22 -0.02"/></joint>
+
+  <link name="wheel_rl"><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.08" length="0.04"/></geometry><material name="dark_grey"/></visual></link>
+  <joint name="j_wrl" type="fixed"><parent link="amr_chassis"/><child link="wheel_rl"/><origin xyz="-0.18 0.22 -0.02"/></joint>
+
+  <link name="wheel_rr"><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.08" length="0.04"/></geometry><material name="dark_grey"/></visual></link>
+  <joint name="j_wrr" type="fixed"><parent link="amr_chassis"/><child link="wheel_rr"/><origin xyz="-0.18 -0.22 -0.02"/></joint>
+
+  <!-- Front 3D RGB-D Vision Camera -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="amr_chassis"/>
+    <child link="camera_depth_frame"/>
+    <origin xyz="0.26 0.0 0.10" rpy="0 0.25 0"/>
+  </joint>
+  <link name="camera_depth_frame">
+    <visual>
+      <geometry><box size="0.04 0.12 0.03"/></geometry>
+      <material name="sensor_black"/>
+    </visual>
+  </link>
+
+  <!-- 6-DOF Manipulator Mounted on AMR -->
+  <joint name="arm_base_joint" type="fixed">
+    <parent link="amr_chassis"/>
+    <child link="arm_base"/>
+    <origin xyz="0.05 0.0 0.06"/>
+  </joint>
+  <link name="arm_base"><visual><origin xyz="0 0 0.04"/><geometry><cylinder radius="0.08" length="0.08"/></geometry><material name="dark_grey"/></visual></link>
+
+  <joint name="joint_1" type="revolute">
+    <parent link="arm_base"/><child link="link_1"/><origin xyz="0 0 0.08"/>
+    <axis xyz="0 0 1"/><limit lower="-3.14" upper="3.14" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="link_1"><visual><origin xyz="0 0 0.06"/><geometry><cylinder radius="0.06" length="0.12"/></geometry><material name="fanuc_yellow"/></visual></link>
+
+  <joint name="joint_2" type="revolute">
+    <parent link="link_1"/><child link="link_2"/><origin xyz="0 0 0.12"/>
+    <axis xyz="0 1 0"/><limit lower="-1.57" upper="1.57" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="link_2"><visual><origin xyz="0 0 0.16"/><geometry><box size="0.06 0.06 0.32"/></geometry><material name="fanuc_yellow"/></visual></link>
+
+  <joint name="joint_3" type="revolute">
+    <parent link="link_2"/><child link="link_3"/><origin xyz="0 0 0.32"/>
+    <axis xyz="0 1 0"/><limit lower="-2.2" upper="2.2" effort="100" velocity="2.0"/>
+  </joint>
+  <link name="link_3"><visual><origin xyz="0 0 0.14"/><geometry><box size="0.05 0.05 0.28"/></geometry><material name="fanuc_yellow"/></visual></link>
+
+  <joint name="joint_4" type="revolute">
+    <parent link="link_3"/><child link="link_4"/><origin xyz="0 0 0.28"/>
+    <axis xyz="0 0 1"/><limit lower="-3.14" upper="3.14" effort="50" velocity="2.0"/>
+  </joint>
+  <link name="link_4"><visual><origin xyz="0 0 0.04"/><geometry><cylinder radius="0.04" length="0.08"/></geometry><material name="dark_grey"/></visual></link>
+
+  <joint name="joint_5" type="revolute">
+    <parent link="link_4"/><child link="link_5"/><origin xyz="0 0 0.08"/>
+    <axis xyz="0 1 0"/><limit lower="-2.0" upper="2.0" effort="50" velocity="2.0"/>
+  </joint>
+  <link name="link_5"><visual><origin xyz="0 0 0.04"/><geometry><box size="0.04 0.04 0.08"/></geometry><material name="fanuc_yellow"/></visual></link>
+
+  <joint name="joint_6" type="revolute">
+    <parent link="link_5"/><child link="gripper_base"/><origin xyz="0 0 0.08"/>
+    <axis xyz="0 0 1"/><limit lower="-3.14" upper="3.14" effort="50" velocity="2.0"/>
+  </joint>
+  <link name="gripper_base"><visual><origin xyz="0 0 0.02"/><geometry><box size="0.03 0.10 0.03"/></geometry><material name="dark_grey"/></visual></link>
+
+  <joint name="left_finger_joint" type="prismatic">
+    <parent link="gripper_base"/><child link="left_finger"/><origin xyz="0 0.035 0.035"/>
+    <axis xyz="0 -1 0"/><limit lower="0.0" upper="0.03" effort="20" velocity="0.5"/>
+  </joint>
+  <link name="left_finger"><visual><origin xyz="0 0 0.03"/><geometry><box size="0.02 0.01 0.06"/></geometry><material name="dark_grey"/></visual></link>
+
+  <joint name="right_finger_joint" type="prismatic">
+    <parent link="gripper_base"/><child link="right_finger"/><origin xyz="0 -0.035 0.035"/>
+    <axis xyz="0 1 0"/><limit lower="0.0" upper="0.03" effort="20" velocity="0.5"/>
+  </joint>
+  <link name="right_finger"><visual><origin xyz="0 0 0.03"/><geometry><box size="0.02 0.01 0.06"/></geometry><material name="dark_grey"/></visual></link>
+</robot>
